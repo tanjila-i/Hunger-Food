@@ -27,7 +27,7 @@ const SUB_CATEGORIES = [
   "Sides",
 ];
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://hunger-food-au2j.onrender.com";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&auto=format&fit=crop&q=60";
