@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api/auth";
+  import.meta.env.VITE_API_URL || "https://hunger-food-au2j.onrender.com/api/auth";
 
 const api = axios.create({
   baseURL: API_URL,
