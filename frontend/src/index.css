@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Google Fonts (Montserrat & Lato)
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* ==========================================================================
+   Tailwind v4 Theme Configuration (Colors & Typography)
+   ========================================================================== */
+@theme {
+  /* --- Brand & UI Color Palette (Hunger Food) --- */
+  --color-deep-navy: #1e1c1b; /* Footer bg, solid header on scroll, light-bg headings (Charcoal Black from logo) */
+  --color-royal-sky: #a61c1c; /* Top of warm gradients, banners, button hover (Deep Crimson) */
+  --color-alpine-blue: #c82824; /* Main brand color, links, icons, active states, accents (Primary Logo Red) */
+  --color-horizon-mist: #d6c7c2; /* Borders, soft backgrounds, secondary text on dark (Warm Stone) */
+  --color-mountain-slate: #6e6562; /* Secondary text, muted icons (Muted Espresso Gray) */
+  --color-lake-teal: #e67e22; /* Info badges, map markers, chart accent (Warm Burnt Orange) */
+  --color-meadow-green: #2e7d32; /* Success messages, Available tags, fresh labels (Fresh Herb Green) */
+  --color-forest-green: #1b4d20; /* Dark accent, Confirmed status (Deep Basil Green) */
+  --color-autumn-gold: #f6a61c; /* Rating stars, Hot Deal badge, highlights (Logo Bowl Gold/Amber) */
+  --color-snow-white: #faf9f8; /* Text on photos, pill buttons, card background (Clean Off-White) */
+  --color-ink: #1c1917; /* Main body text on light backgrounds (Rich Charcoal Ink) */
+  --color-cloud-tint: #fdf3e7; /* Light section backgrounds (Soft Warm Cream) */
+
+  /* --- Font Families --- */
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Lato", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   Base Defaults
+   ========================================================================== */
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-snow-white);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 0.9375rem; /* 15px mobile */
+    line-height: 1.7;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1rem; /* 16px desktop */
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-deep-navy);
+  }
+}
+@utility glass-bar {
+  height: 72px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@theme {
+  /* Register Lato as the default sans font or a custom utility */
+  --font-lato: "Lato", sans-serif;
+
+  /* Optional: custom tracking token if you want to reuse it */
+  --tracking-nav: 0.02em;
+}
+
+/* Custom utility for the 2px active underline */
+@layer components {
+  .nav-list {
+    @apply flex items-center gap-[40px] font-lato text-[14px] tracking-[0.02em] text-white;
+  }
+
+  .nav-link {
+    @apply relative py-1 transition-opacity hover:opacity-80;
+  }
+
+  /* 2px underline for the active state */
+  .nav-link-active {
+    @apply underline decoration-2 underline-offset-8;
+  }
+}
+
+/* ==========================================================================
+   Safarnama Typography & Component Utilities
+   ========================================================================== */
+@layer components {
+  /* Hero word: "EXPLORE" (200px desktop / 76px mobile) */
+  .text-hero-word {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 4.75rem; /* 76px */
+    line-height: 1;
+  }
+  @media (min-width: 768px) {
+    .text-hero-word {
+      font-size: 12.5rem; /* 200px */
+    }
+  }
+
+  /* Hero destination name (36px desktop / 24px mobile) */
+  .text-hero-destination {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 1.5rem; /* 24px */
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    .text-hero-destination {
+      font-size: 2.25rem; /* 36px */
+    }
+  }
+
+  /* Hero tagline (22px desktop / 16px mobile) */
+  .text-hero-tagline {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem; /* 16px */
+    line-height: 1.5;
+  }
+  @media (min-width: 768px) {
+    .text-hero-tagline {
+      font-size: 1.375rem; /* 22px */
+    }
+  }
+
+  /* Page title H1 (56px desktop / 36px mobile) */
+  .text-page-h1 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2.25rem; /* 36px */
+    line-height: 1.15;
+    color: var(--color-deep-navy);
+  }
+  @media (min-width: 768px) {
+    .text-page-h1 {
+      font-size: 3.5rem; /* 56px */
+    }
+  }
+
+  /* Section title H2 (40px desktop / 28px mobile) */
+  .text-section-h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.75rem; /* 28px */
+    line-height: 1.2;
+    color: var(--color-deep-navy);
+  }
+  @media (min-width: 768px) {
+    .text-section-h2 {
+      font-size: 2.5rem; /* 40px */
+    }
+  }
+
+  /* Card title H3 (22px desktop / 19px mobile) */
+  .text-card-h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.3;
+    color: var(--color-deep-navy);
+  }
+  @media (min-width: 768px) {
+    .text-card-h3 {
+      font-size: 1.375rem; /* 22px */
+    }
+  }
+
+  /* Body text (16px desktop / 15px mobile, line-height 1.7) */
+  .text-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.7;
+  }
+  @media (min-width: 768px) {
+    .text-body {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  /* Small text & captions (13px) */
+  .text-caption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.8125rem; /* 13px */
+    line-height: 1.5;
+  }
+
+  /* Menu links (14px desktop / 20px mobile drawer) */
+  .text-menu-link {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.25rem; /* 20px mobile drawer */
+  }
+  @media (min-width: 768px) {
+    .text-menu-link {
+      font-size: 0.875rem; /* 14px desktop */
+    }
+  }
+
+  /* Buttons (14px SemiBold) */
+  .text-btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem; /* 14px */
+    line-height: 1;
+  }
+
+  /* Price on cards (24px desktop / 20px mobile Bold) */
+  .text-card-price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    .text-card-price {
+      font-size: 1.5rem; /* 24px */
+    }
+  }
+
+  /* Badges & tags (12px Medium) */
+  .text-badge {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.75rem; /* 12px */
+    line-height: 1;
+  }
+
+  /* Form labels (14px) & inputs (16px - prevents iOS auto-zoom) */
+  .text-form-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.875rem; /* 14px */
+  }
+  .text-form-input {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem; /* 16px */
+  }
+
+  /* Footer headings (16px SemiBold) & links (14px Regular) */
+  .text-footer-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem; /* 16px */
+  }
+  .text-footer-link {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.875rem; /* 14px */
+  }
+}
