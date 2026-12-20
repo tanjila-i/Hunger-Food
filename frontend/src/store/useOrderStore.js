@@ -3,7 +3,7 @@ import axios from "axios";
 
 // Adjust baseURL to match your backend mount path (e.g., /api/orders)
 const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/orders`,
+  baseURL: `${import.meta.env.VITE_API_URL || "https://hunger-food-au2j.onrender.com"}/api/orders`,
   withCredentials: true,
 });
 
