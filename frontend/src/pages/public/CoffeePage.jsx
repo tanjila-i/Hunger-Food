@@ -32,7 +32,7 @@ const SIZES = [
 const FALLBACK_COFFEE_IMAGE =
   "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://hunger-food-au2j.onrender.com";
 
 const resolveImageUrl = (item) => {
   const rawImage =
